@@ -1,24 +1,40 @@
-# godaddy_agreements_service
+# Agreements Service
 
-Agreement retrieval endpoints for legal terms and consent workflows.
+Client accessor: `$client->agreements()`
 
-## Accessor
+## Method Index
 
-```c
-godaddy_agreements_service* service = godaddy_client_agreements(client);
-```
+- [`godaddy_agreements_service_get`](#godaddy_agreements_service_get): `godaddy_result`
 
-## Endpoints
+## Methods
 
 ### godaddy_agreements_service_get
 
 Calls `GET /v1/agreements`.
 
+Returns: `godaddy_result`
+
+Request code:
+
 ```c
-godaddy_result response = godaddy_agreements_service_get(godaddy_client_agreements(client), "sample", "header-value", "header-value");
+godaddy_result response = godaddy_agreements_service_get(
+    godaddy_client_agreements(client),
+    "example.com",
+    "123456789",
+    "123456789"
+);
 ```
 
+Response JSON example:
+
 ```json
-{}
+{
+  "agreements": [
+    {
+      "agreementKey": "DNRA",
+      "title": "Domain Name Registration Agreement"
+    }
+  ]
+}
 ```
 

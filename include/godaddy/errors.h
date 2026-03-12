@@ -18,6 +18,7 @@ typedef struct {
     const char* response_body;
     const char* request_method;
     const char* request_url;
+    const char* request_id;
 } godaddy_error;
 
 #endif

@@ -2,7 +2,8 @@
 
 void godaddy_certificates_service_init(godaddy_certificates_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "certificates";
 }
 
 godaddy_result godaddy_certificates_service_certificate_create(godaddy_certificates_service* service, const char* certificate_create, const char* x_market_id) {
@@ -424,3 +425,4 @@ godaddy_result godaddy_certificates_service_retrieve_ssl_by_domain_subscription_
         NULL
     );
 }
+

@@ -6,6 +6,7 @@
 typedef struct {
     godaddy_api_client* client;
     const char* base_url;
+    const char* service_key;
 } godaddy_service_base;
 
 godaddy_result godaddy_service_base_call(godaddy_service_base* service, const char* method, const char* path,

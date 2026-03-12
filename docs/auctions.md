@@ -1,24 +1,36 @@
-# godaddy_auctions_service
+# Auctions Service
 
-Auction listing discovery endpoints for GoDaddy Auctions inventory.
+Client accessor: `$client->auctions()`
 
-## Accessor
+## Method Index
 
-```c
-godaddy_auctions_service* service = godaddy_client_auctions(client);
-```
+- [`godaddy_auctions_service_place_bids`](#godaddy_auctions_service_place_bids): `godaddy_result`
 
-## Endpoints
+## Methods
 
 ### godaddy_auctions_service_place_bids
 
 Calls `POST /v1/customers/{customerId}/aftermarket/listings/bids`.
 
+Returns: `godaddy_result`
+
+Request code:
+
 ```c
-godaddy_result response = godaddy_auctions_service_place_bids(godaddy_client_auctions(client), "sample", "{\"sample\":true}");
+godaddy_result response = godaddy_auctions_service_place_bids(
+    godaddy_client_auctions(client),
+    "example.com",
+    "{\\"domain\\":\\"example.com\\"}"
+);
 ```
 
+Response JSON example:
+
 ```json
-{}
+{
+  "auctionId": 987654,
+  "domain": "exampleauction.com",
+  "currentBid": 250
+}
 ```
 

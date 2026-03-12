@@ -2,7 +2,8 @@
 
 void godaddy_parking_service_init(godaddy_parking_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "parking";
 }
 
 godaddy_result godaddy_parking_service_get_metrics(godaddy_parking_service* service, const char* customer_id, const char* period_start_ptz, const char* period_end_ptz, const char* limit, const char* offset, const char* x_request_id) {
@@ -34,3 +35,4 @@ godaddy_result godaddy_parking_service_get_metrics_by_domain(godaddy_parking_ser
         NULL
     );
 }
+

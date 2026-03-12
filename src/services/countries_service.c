@@ -2,7 +2,8 @@
 
 void godaddy_countries_service_init(godaddy_countries_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "countries";
 }
 
 godaddy_result godaddy_countries_service_get_countries(godaddy_countries_service* service, const char* market_id) {
@@ -34,3 +35,4 @@ godaddy_result godaddy_countries_service_get_country(godaddy_countries_service* 
         NULL
     );
 }
+

@@ -1,36 +1,72 @@
-# godaddy_orders_service
+# Orders Service
 
-Order lookup endpoints for commerce and fulfillment status.
+Client accessor: `$client->orders()`
 
-## Accessor
+## Method Index
 
-```c
-godaddy_orders_service* service = godaddy_client_orders(client);
-```
+- [`godaddy_orders_service_list`](#godaddy_orders_service_list): `godaddy_result`
+- [`godaddy_orders_service_get`](#godaddy_orders_service_get): `godaddy_result`
 
-## Endpoints
+## Methods
 
 ### godaddy_orders_service_list
 
 Calls `GET /v1/orders`.
 
+Returns: `godaddy_result`
+
+Request code:
+
 ```c
-godaddy_result response = godaddy_orders_service_list(godaddy_client_orders(client), "header-value", "sample", "sample", "sample", "sample", "sample", "sample", 1, 1, "sample", "header-value");
+godaddy_result response = godaddy_orders_service_list(
+    godaddy_client_orders(client),
+    "123456789",
+    "example.com",
+    "example.com",
+    "example.com",
+    "example.com",
+    "example.com",
+    "example.com",
+    "1",
+    1,
+    "example.com",
+    "123456789"
+);
 ```
 
+Response JSON example:
+
 ```json
-{}
+{
+  "orderId": "1234567890",
+  "status": "PENDING"
+}
 ```
 
 ### godaddy_orders_service_get
 
 Calls `GET /v1/orders/{orderId}`.
 
+Returns: `godaddy_result`
+
+Request code:
+
 ```c
-godaddy_result response = godaddy_orders_service_get(godaddy_client_orders(client), "sample", "header-value", "header-value", "header-value");
+godaddy_result response = godaddy_orders_service_get(
+    godaddy_client_orders(client),
+    "example.com",
+    "123456789",
+    "123456789",
+    "123456789"
+);
 ```
 
+Response JSON example:
+
 ```json
-{}
+{
+  "orderId": "1234567890",
+  "status": "PENDING"
+}
 ```
 

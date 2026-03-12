@@ -2,7 +2,8 @@
 
 void godaddy_ans_service_init(godaddy_ans_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "ans";
 }
 
 godaddy_result godaddy_ans_service_search_ans_name(godaddy_ans_service* service, const char* agent_display_name, const char* version, const char* agent_host, const char* protocol, const char* limit, const char* offset) {
@@ -184,3 +185,4 @@ godaddy_result godaddy_ans_service_get_agent_events(godaddy_ans_service* service
         NULL
     );
 }
+

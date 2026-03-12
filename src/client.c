@@ -7,7 +7,7 @@ godaddy_result godaddy_service_base_call(godaddy_service_base* service, const ch
     const godaddy_param* query_params, size_t query_param_count,
     const godaddy_param* headers, size_t header_count,
     const char* body) {
-    return godaddy_api_client_request(service->client, method, service->base_url, path, path_params, path_param_count, query_params, query_param_count, headers, header_count, body);
+    return godaddy_api_client_request(service->client, method, service->base_url, service->service_key, path, path_params, path_param_count, query_params, query_param_count, headers, header_count, body);
 }
 
 godaddy_client* godaddy_client_new(const godaddy_config* config, godaddy_transport* transport) {

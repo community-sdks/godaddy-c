@@ -2,7 +2,8 @@
 
 void godaddy_auctions_service_init(godaddy_auctions_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "auctions";
 }
 
 godaddy_result godaddy_auctions_service_place_bids(godaddy_auctions_service* service, const char* customer_id, const char* request_body) {
@@ -19,3 +20,4 @@ godaddy_result godaddy_auctions_service_place_bids(godaddy_auctions_service* ser
         request_body
     );
 }
+

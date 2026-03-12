@@ -2,7 +2,8 @@
 
 void godaddy_shoppers_service_init(godaddy_shoppers_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "shoppers";
 }
 
 godaddy_result godaddy_shoppers_service_create_subaccount(godaddy_shoppers_service* service, const char* subaccount) {
@@ -94,3 +95,4 @@ godaddy_result godaddy_shoppers_service_change_password(godaddy_shoppers_service
         secret
     );
 }
+

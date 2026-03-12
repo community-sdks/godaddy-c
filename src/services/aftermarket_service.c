@@ -2,7 +2,8 @@
 
 void godaddy_aftermarket_service_init(godaddy_aftermarket_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "aftermarket";
 }
 
 godaddy_result godaddy_aftermarket_service_get_listings(godaddy_aftermarket_service* service, const char* customer_id, const char* domains, const char* listing_status, const char* transfer_before, const char* transfer_after, const char* limit, const char* offset) {
@@ -49,3 +50,4 @@ godaddy_result godaddy_aftermarket_service_add_expiry_listings(godaddy_aftermark
         expiry_listings
     );
 }
+

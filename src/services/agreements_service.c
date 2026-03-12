@@ -2,7 +2,8 @@
 
 void godaddy_agreements_service_init(godaddy_agreements_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "agreements";
 }
 
 godaddy_result godaddy_agreements_service_get(godaddy_agreements_service* service, const char* keys, const char* x_private_label_id, const char* x_market_id) {
@@ -19,3 +20,4 @@ godaddy_result godaddy_agreements_service_get(godaddy_agreements_service* servic
         NULL
     );
 }
+

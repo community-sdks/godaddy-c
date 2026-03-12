@@ -2,7 +2,8 @@
 
 void godaddy_orders_service_init(godaddy_orders_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "orders";
 }
 
 godaddy_result godaddy_orders_service_list(godaddy_orders_service* service, const char* x_app_key, const char* period_start, const char* period_end, const char* domain, const char* product_group_id, const char* payment_profile_id, const char* parent_order_id, const char* offset, const char* limit, const char* sort, const char* x_shopper_id) {
@@ -34,3 +35,4 @@ godaddy_result godaddy_orders_service_get(godaddy_orders_service* service, const
         NULL
     );
 }
+

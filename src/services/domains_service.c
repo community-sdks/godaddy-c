@@ -2,7 +2,8 @@
 
 void godaddy_domains_service_init(godaddy_domains_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "domains";
 }
 
 godaddy_result godaddy_domains_service_list(godaddy_domains_service* service, const char* x_shopper_id, const char* statuses, const char* status_groups, const char* limit, const char* marker, const char* includes, const char* modified_date) {
@@ -979,3 +980,4 @@ godaddy_result godaddy_domains_service_post_v2_customers_customer_id_domains_dom
         NULL
     );
 }
+

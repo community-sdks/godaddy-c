@@ -2,7 +2,8 @@
 
 void godaddy_abuse_service_init(godaddy_abuse_service* service, godaddy_api_client* client) {
     service->base.client = client;
-    service->base.base_url = "https://api.ote-godaddy.com";
+    service->base.base_url = GODADDY_SANDBOX_BASE_URL;
+    service->base.service_key = "abuse";
 }
 
 godaddy_result godaddy_abuse_service_get_tickets(godaddy_abuse_service* service, const char* type, const char* closed, const char* source_domain_or_ip, const char* target, const char* created_start, const char* created_end, const char* limit, const char* offset) {
@@ -94,3 +95,4 @@ godaddy_result godaddy_abuse_service_get_ticket_info_v2(godaddy_abuse_service* s
         NULL
     );
 }
+
